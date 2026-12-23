@@ -1,0 +1,6 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Struk penjualan</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"></head><body class="container py-4">
+<div class="d-flex justify-content-between"><div><h2>Chiikawa Land</h2><p>Struk penjualan web</p></div><button onclick="window.print()" class="btn btn-primary h-25">Cetak</button></div><hr>
+<p>Nomor transaksi: {{ $rows[0]->idpenjualan }}<br>Tanggal: {{ $rows[0]->created_at }}<br>Kasir: {{ $rows[0]->username }}<br>Pembayaran: {{ $rows[0]->metode_pembayaran }}</p>
+<table class="table"><thead><tr><th>Barang</th><th>Harga</th><th>Jumlah</th><th>Subtotal</th></tr></thead><tbody>@foreach($rows as $r)<tr><td>{{ $r->nama }}</td><td>Rp {{ number_format($r->harga_satuan,0,',','.') }}</td><td>{{ $r->jumlah }}</td><td>Rp {{ number_format($r->subtotal,0,',','.') }}</td></tr>@endforeach</tbody></table>
+<div class="text-end"><p>Subtotal: Rp {{ number_format($rows[0]->subtotal_nilai,0,',','.') }}<br>PPN 11%: Rp {{ number_format($rows[0]->ppn,0,',','.') }}<br><strong>Total: Rp {{ number_format($rows[0]->total_nilai,0,',','.') }}</strong></p></div>
+</body></html>
